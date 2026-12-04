@@ -28,6 +28,7 @@ const EEPList = require('./lib/definitions/EEPinclude');
 
 const update = require('./lib/update.js');
 const dmEnocean  = require('./lib/devicemgmt.js');
+const { registerUsedResource } = require('./lib/usedResources.js');
 
 const PLATFORM = os.platform();
 
@@ -496,6 +497,7 @@ class Enocean extends utils.Adapter {
 	async packetListenerSerial() {
 		//open serial port, set adapter state to connected and wait for messages
 		SERIAL_PORT.on('open', async () => {
+			registerUsedResource(this, 'serialPort', { port: this.config.serialport, baudRate: 57600 }).catch(() => {});
 			if(this.config.gateway !== 'fgw14-usb') {
 				const connected = await this.getGatewayInfo();
 				if (connected === true) {

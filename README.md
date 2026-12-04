@@ -191,6 +191,9 @@ To test telegram handling create a channel with name development and in this cha
 
 ## Changelog
 
+### **WORK IN PROGRESS**
+* (@GermanBluefox) The used serial port is reported to js-controller 8, which warns when a port is used twice
+
 ### 0.9.4 (2024-10-12)
 * (Jey Cee) fix use gateway fgw(-14) with ser2net
 * (Jey Cee) add notice to the ser2net switch 

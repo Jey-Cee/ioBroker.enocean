@@ -80,6 +80,7 @@
     "loglevel": "info",
     "tier": 2,
     "mode": "daemon",
+    "declareUsedResources": true,
     "type": "hardware",
     "compact": true,
     "connectionType": "local",
